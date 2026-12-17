@@ -1,0 +1,309 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+                                /**vairables**/
+
+:root {
+    --black: rgb(87, 86, 86);
+    --blue: rgb(104, 213, 250);
+}
+
+                                /**main**/
+                                /**loginpage**/
+.loginpage {
+    position: relative;
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+.lineargradient {
+    background: linear-gradient(to left, var(--black)33%, transparent 37%);
+    position: absolute;
+    inset: 0;
+    height: 100%;
+}
+     /**image**/
+.image {
+    background-image: url("1795174938763.jpg");
+    height: 100%;
+    width: 70%;
+    background-size: cover;
+}
+.loginpageform {
+    width: 30%;
+    height: 100%;
+    padding: 10px;
+    background-color: var(--black);
+}
+.firstform {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 10px;
+    z-index: 2;
+    background-color: var(--black);
+    overflow: scroll;
+    scrollbar-width: none;
+}
+.firstform::-webkit-scrollbar {
+    display: none;
+}
+
+.firstform h1 {
+    margin-top: auto;
+}
+.firstform .alreadyhaveanacc {
+    margin-bottom: auto;
+}
+h2 {
+    color: var(--blue);
+}
+
+
+label {
+    display: block;
+    padding-bottom: 6px;
+}
+
+input {
+    height: 25px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    padding: 5px;
+    border: 1px solid black;
+    outline: none;
+}
+input:focus {
+    border-color: var(--blue);
+    border-width: 2px;
+}
+.showpassword {
+    position: relative;
+    width: fit-content;
+    height: fit-content;
+}
+.showpassword button {
+    position: absolute;
+    right: 8px;
+    z-index: 1;
+    top: 5px;
+    border: none;
+}
+     /*checkbox*/
+
+.check {
+    display: flex;
+    gap: 10px;
+}
+input[type="checkbox"] {
+    accent-color: green;
+}
+span a {
+    text-decoration: none;
+    color: var(--blue)
+}
+   /*button*/
+
+.submit {
+    padding: 6px 40px;
+    background-color: var(--blue);
+    color: rgb(85, 84, 84);
+    border-radius: 6px;
+}
+.loginWithOther {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 2px;
+    border-radius: 7px;
+}
+  /* divider */
+.divider {
+    display: flex;
+    align-items:center;
+    gap: 10px;
+    width: 100%;
+}
+.divider::before,
+.divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: black;
+}
+   /* socialRaper */
+.socialRaper {
+display: flex;
+flex-direction: column;
+gap: 5px;
+}
+.socialRaper button {
+    width: 100%;
+}
+  /* alreadyhaveanacc */
+.alreadyhaveanacc a {
+    text-decoration: none;
+    color: var(--blue)
+}
+
+.secondform {
+    position: relative;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    background-color: var(--black);
+    height: 100%;
+    width: 100%;
+    gap: 10px;
+    overflow: scroll;
+    scrollbar-width: none;
+}
+.secondform::-webkit-scrollbar {
+    display: none;
+}
+.secondform h1 {
+    margin-top: auto;
+}
+.donthaveanaccount {
+    margin-bottom: auto;
+}
+.loginpass {
+    position: relative;
+    width: fit-content;
+    height: fit-content;
+    position: relative;
+ }
+ .loginpass button {
+    position: absolute;
+    right: 8px;
+    top: 3px;
+    border: none;
+ }
+ .secondform a {
+    text-decoration: none;
+    color: var(--blue);
+ }
+ .enter {
+    display: block;
+    width: 100%;
+    background-color: var(--blue);
+    padding: 5px 0px;
+    border-radius: 8px;
+    margin: 7px 0;
+ }
+ .or {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+ }
+ .or::after,
+ .or::before {
+    content: "";
+    flex: 1;
+    background-color: black;
+    height: 1px;
+ }
+ .mybuts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+
+ }
+ .mybuts button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 8px;
+ }
+ .mybuts img {
+    margin-right: 5px;
+ }
+
+  /*displayForm*/
+
+.displayForm {
+    display: none;
+    position: fixed;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 2;
+    background-color: white;
+    overflow-y: auto;
+}
+
+.displayform.content {
+    width: 80%;
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 10px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+}
+.displayform.content h3 {
+    font-size: 150%;
+    margin-bottom: 20px;
+    color: var(--blue);
+}
+  /*termsAndConditions*/
+.termsAndConditions {
+    display: none;
+    position: fixed;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 2;
+    background-color: white;
+    color: black;
+    overflow-y: auto;
+    padding: 10px;
+}
+.heading.raper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 800px;
+    padding: 20px;
+}
+.heading.raper h3 {
+    text-align: center;
+    color: var(--blue);
+    margin-bottom: 5px;
+}
+.info {
+    margin-bottom: 20px;
+}
+.termsAndConditions h4 {
+    color: var(--blue)
+}
+.termsAndConditions p {
+    margin-bottom: 20px;
+}
+   /*submit*/
+
+@media(max-width: 720px) {
+    .image {
+        display: none;
+    }
+    .lineargradient {
+        display: none;
+    }
+    .loginpageform {
+        width: 80%;
+        max-width: 800px;
+        margin: 50px auto;
+        border-radius: 8px;
+    }
+}

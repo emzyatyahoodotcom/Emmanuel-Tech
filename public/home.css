@@ -1,0 +1,384 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f4f4;
+    color: var(--black);
+}
+
+:root {
+    --black: rgb(87, 86, 86);
+    --blue: rgb(104, 213, 250);
+}
+                                               /*header*/
+header {
+    display: flex;
+    position: fixed;
+    top: 0;
+    align-items: center;
+    min-width: 100vw;
+    height: 50px;
+    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.5);
+    padding: 0 7px;
+    justify-content: space-between;
+    gap: 10px;
+    background-color: white;
+    z-index: 40;
+}
+
+form {
+    position: relative;
+    height: 30px;
+    padding-left: 10px;
+    flex: 1;
+}
+label {
+    position: absolute;
+    top: 3px;
+    left: 18px;
+}
+input {
+    width: 100%;
+    height: 100%;
+    outline: none;
+    padding-left: 30px;
+    flex-shrink: 1;
+    border-radius: 20px;
+}
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 1;
+    COLOR: BLACK;
+}
+
+@media(min-width: 600px) {
+    header {
+        height: 80px;
+    }
+    form {
+        height: 40px;
+    }
+    header input,
+    heade*r input::placeholder {
+        font-size: large;
+    }
+    header input {
+        padding-left: 50px;
+    }
+    header .material-symbols-outlined {
+        font-size: 32px;
+        top: 8px;
+    }
+    input {
+        max-width: 800px;
+    }
+}
+     /* heading */
+.heading  {
+    margin-top: 50px;
+    font-size: 12px;
+    padding: 10px 8px;
+}
+.heading h1 {
+    margin-bottom: 5px;
+}
+@media(min-width: 600px) {
+        .heading {
+        margin-top: 70px;
+    }
+}
+
+.carousel-track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    padding: 0 calc((100vw - min(82vw, 650px)) / 2);
+    transition: transform 650ms ease-in-out;
+    will-change: transform;
+}
+
+  .slide {
+    text-decoration: none;
+    color: var(--black);
+    height: 260px;
+    width: min(82vw, 650px);
+    padding: 20px;
+    display: block;
+    border-radius: 8px;
+    position: relative;
+    background-size: cover;
+    overflow: hidden;
+    background-position: center;
+    margin-bottom: 10px; /*temporary*/
+  }
+  .slide::before {
+    content: "";
+    inset: 0;
+    position: absolute;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.05));
+
+  }
+  .black-friday div {
+    position: relative;
+    z-index: 4;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+.black-friday div .off {
+    background-color: var(--blue);
+    color: black;
+    width: max-content;
+    padding: 5px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.5);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+.black-friday div .off span {
+    font-weight:bold;
+    font-family: roboto, san-serif;
+}
+.carousel-item .shop.now {
+    background-color: var(--blue);
+    color: black;
+    width: max-content;
+    padding: 5px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight:bold;
+}
+/*second card*/
+  .holiday-deals div {
+    position: relative;
+    z-index: 4;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+.holiday-deals div .offprice {
+    background-color: var(--blue);
+    color: black;
+    width: max-content;
+    padding: 5px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    animation: two 0.7s infinite;
+}
+@keyframes two {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.5);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+.holiday-deals div .offprice span {
+    font-weight:bold;
+    font-family: roboto, san-serif;
+}
+.carousel-item .shops {
+    background-color: var(--blue);
+    color: black;
+    width: max-content;
+    padding: 5px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight:bold;
+    animation: twos 0.7s infinite;
+}
+@keyframes twos {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.5);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+/* third card */
+  .bluetooths div {
+    position: relative;
+    z-index: 4;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+ .bluetooths h2 {
+    -webkit-text-stroke: 0.8px var(--blue);
+ }
+.bluetooths div .discount {
+    background-color: var(--black);
+    color: rgb(247, 241, 241);
+    width: max-content;
+    padding: 5px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    margin-left: 20px;
+    transform: scale(0.7);
+}
+.carousel-item .kauf {
+    background-color: var(--blue);
+    color: black;
+    width: max-content;
+    padding: 5px;
+    border-radius: 8px;
+    margin-top: 70px;
+    font-weight:bold;
+}
+/* fouth card */
+
+.kitchen {
+    position: relative;
+    overflow: hidden;
+}
+.slide.kitchen::before {
+    content: "";
+    position:absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+
+    transform: skewX(-20deg);
+    animation: lightsweep 3s infinite;
+}
+@keyframes lightsweep {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 150%;
+    }
+}
+   .kitchen div {
+    position: relative;
+    z-index: 4;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+.kitchen div .discount {
+    background-color: var(--black);
+    color: rgb(247, 241, 241);
+    width: max-content;
+    padding: 5px;
+    border-radius: 8px;
+    margin-top: 60px;
+    margin-left: 20px;
+    transform: scale(0.7);
+}
+.carousel-item .kauf {
+    background-color: var(--blue);
+    color: black;
+    width: max-content;
+    padding: 5px;
+    border-radius: 8px;
+    margin-top: 70px;
+    font-weight:bold;
+}
+
+/* card five */
+.gadget div {
+    position: relative;
+    z-index: 4;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+.carousel-item .sho {
+    background-color: var(--blue);
+    color: black;
+    width: max-content;
+    padding: 5px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight:bold;
+}
+.gadget div .of {
+    background-color: var(--blue);
+    color: black;
+    width: max-content;
+    padding: 5px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.black-friday {
+    background-image: url("1796816704747.jpg");
+}
+.holiday-deals {
+    background-image: url("1796837108078.jpg");
+}
+.bluetooths {
+    background-image: url("1796837848414.jpg");
+}
+.kitchen {
+    background-image: url("1796838046321.jpg");
+}
+.gadget {
+    background-image: url("1796838121447.jpg");
+}
+
+
+                               /*   carousel-dots */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+}
+.dot {
+    width: 8px;
+    height: 8px;
+    background: var(--black);
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+.dot.active {
+    width: 35px;
+}
+.dot.active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: progress 3s linear forwards;
+}
+@keyframes progress {
+    to {
+        transform: scaleX(1);
+    }
+}

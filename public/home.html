@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emmanuel Tech</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <header>
+        <form>
+            <label for="search" eager><span class="material-symbols-outlined" translate="no">
+search
+</span></label>
+<input id="search" type="text" placeholder="Search here">
+        </form>
+        <p eager><span class="material-symbols-outlined" translate="no">
+notifications
+</span></p>
+    </header>
+    <main>
+        <section class="heading">
+            <h1>Today's promotions</h1>
+            <p>Discover amazing offers on your favourite product</p>
+        </section>
+        <section class="carousel-container" id="carousel">
+            <div class="carousel-track" id="carouselTrack">
+                <a href="#" class="slide black-friday">
+                    <div class="carousel-item">
+                        <h2>Black friday deals!</h2>
+                        <p class="off">up to <span>70% off</span></p>
+                        <p>huge discounts on eletronics. Dont't miss this amazing deals!</p>
+                        <p class="shop now">shop now &rarr;</p>
+                    </div>
+                </a>
+                <a href="#" class="slide holiday-deals">
+                    <div class="carousel-item">
+                        <h2>Holiday deals!</h2>
+                        <p class="offprice">up to <span>50% off</span></p>
+                        <p>Festive offer! Celebrate with savings, live on Emmanuel Tech.</p>
+                        <p class="shops">Enjoy now! &rarr;</p>
+                    </div>
+                </a>
+                <a href="#" class="slide bluetooths">
+                    <div class="carousel-item">
+                        <h2>Bluetooth</h2>
+                        <p class="discount">up to <span>70% off</span></p>
+                        <p class="kauf">Shop now! &rarr;</p>
+                    </div>
+                </a>
+                <a href="#" class="slide kitchen">
+                    <div class="carousel-item">
+                        <p class="discount">up to <span>40% off</span></p>
+                        <p class="kauf">Enjoy now! &rarr;</p>
+                    </div>
+                </a>
+                <a href="#" class="slide gadget">
+                    <div class="carousel-item">
+                        <h2>Gadget</h2>
+                        <p class="of">up to <span>50% off</span></p>
+                        <p>Explore new Gedgets!.</p>
+                        <p class="sho">Explore &rarr;</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <section class="carousel-dots" id="carouselDots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </section>
+    </main>
+    <button class="logout">Logout</button>
+    <script src="home.js" defer></script>
+</body>
+</html>
