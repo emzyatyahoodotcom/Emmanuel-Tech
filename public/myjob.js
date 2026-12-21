@@ -180,7 +180,16 @@ registerForm.addEventListener("submit", async function (event) {
     }
 });
 
+                     /*  forgotpassword */
 
+let forgotpassword = document.querySelector(".forgotpassword");
+if (forgotpassword) {
+forgotpassword.addEventListener("click", function (event) {
+    event.preventDefault();
 
-
-                                       
+    setTimeout( function () {
+        window.location.href = "forgot_password.html";
+    },3000);
+          });
+}
+  

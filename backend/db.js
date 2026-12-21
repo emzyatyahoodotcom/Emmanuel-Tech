@@ -25,4 +25,12 @@ db.run(`
     )
 `);
 
+//create the reset password table
+db.run(`
+    CREATE TABLE IF NOT EXISTS password_resets (
+    user_id INTEGER PRIMARY KEY,
+    token_hash TEXT NOT NULL,
+    expires_at DATETIME NOT NULL)
+    `);
+
 module.exports = db;

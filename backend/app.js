@@ -1,11 +1,35 @@
 const express = require("express");
 const path = require("path");
+const cors = require("cors");
 const bcrypt = require("bcryptjs");
 const db = require("./db");
+const fs = require("fs");
+const crypto = require("crypto");
+require("dotenv").config();
+const nodemailer = require("nodemailer");
+const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASSWORD
+    }
+});
+const emailTemplate = fs.readFileSync(path.join(__dirname, "email-templates", "password-reset.html"), "utf8");
+transporter.verify((error, success) => {
+    if (error) {
+        console.log("Email connection failed:", error);
+    }
+    else {
+        console.log("Email server is ready to send messages.");
+    }
+});
 const session = require("express-session");
 const SQLiteStore = require("connect-sqlite3") (session);
 
 const app = express();
+app.use(cors({
+    origin: "http://127.0.0.1:5500"
+}))
 app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3000;
 
@@ -227,6 +251,95 @@ app.post("/logout", (req, res) => {
         message: "Logged out successfully."
     });
     });
+});
+                 /* forgotpassword */
+app.post("/forgot-password", (req, res) => {
+
+    //receives the email from the frontend
+    const email = req.body.email;
+
+    //check that an email was supplied
+    if (!email || typeof email !== "string") {
+        return res.status(400).json({
+            message: "Please provide a valid email address."
+        });
+    }
+
+    //search the user's table
+    db.get(
+        "SELECT id FROM users WHERE LOWER(email) = LOWER(?)",
+        [email.trim()],
+        (err, user) => {
+
+            //handle database error
+            if (err) {
+                console.error("Database error:", err);
+
+                return res.status(500).json({
+                    message: "Somthing went wrong. Please try again."
+                });
+            }
+            if (!user) {
+                return res.status(200).json({
+                    message: "If an account exists with the email, a reset link will be sent."
+                });
+            }
+            //generate 32 secure random bytes
+            const resetToken = crypto.randomBytes(32).toString("hex");
+
+            const hashedToken = crypto
+            .createHash("sha256")
+            .update(resetToken)
+            .digest("hex");
+
+            // 15 minutes in milliseconds
+            const expiresAt = Date.now() + 15 * 60 * 1000; 
+
+            //password reset table
+            db.run(
+                `INSERT INTO password_resets (
+                user_id,
+                token_hash,
+                expires_at)
+                VALUES (?, ?, ?)
+                ON CONFLICT(user_id) DO UPDATE SET
+                token_hash = excluded.token_hash,
+                expires_at = excluded.expires_at`,
+                [user.id, hashedToken, expiresAt],
+                (err) => {
+                    if (err) {
+                        console.error("password reset database error:", err);
+                        return res.status(500).json({
+                            message: "Somthing went wrong. Please try again."
+                        });
+                    }
+
+                    const resetLink = `http://localhost:3000/reset-password?token=${resetToken}`;
+                    const emailHtml = emailTemplate.replace("{{RESET_LINK}}", resetLink);
+                    transporter.sendMail({
+                        from: process.env.EMAIL_USER,
+                        to: email.trim(),
+                        subject: "Emmanuel Tech - Password Reset",
+                        html: emailHtml
+                    }, (error, info) => {
+                        if (error) {
+                            console.error("Email sending failed:", error);
+                        } else {
+                            console.log("Reset email sent:", info.messageId);
+                        }
+                        return res.status(200).json({
+                            message: "if an account exists with this email, a reset link will be sent."
+                        });
+                    });
+                }
+            );
+
+            //Response to the frontend
+            return res.status(200).json({
+                message: "if an account exists with the email, a reset link will be sent."
+            });
+        }
+    );
 });
 // Start server
 app.listen(PORT, () => {
