@@ -10,7 +10,7 @@ forgetpasswordform.addEventListener("submit", async function (event) {
     const email = forgetpasswordform.elements.email.value.trim();
 
     try {
-        const response = await fetch("http://localhost:3000/forgot-password", {
+        const response = await fetch("/forgot-password", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
