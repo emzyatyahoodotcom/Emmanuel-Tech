@@ -333,11 +333,6 @@ app.post("/forgot-password", (req, res) => {
                     });
                 }
             );
-
-            //Response to the frontend
-            return res.status(200).json({
-                message: "if an account exists with the email, a reset link will be sent."
-            });
         }
     );
 });
