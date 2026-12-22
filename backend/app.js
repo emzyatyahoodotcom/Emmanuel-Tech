@@ -6,23 +6,10 @@ const db = require("./db");
 const fs = require("fs");
 const crypto = require("crypto");
 require("dotenv").config();
-const nodemailer = require("nodemailer");
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASSWORD
-    }
-});
+
+
 const emailTemplate = fs.readFileSync(path.join(__dirname, "email-templates", "password-reset.html"), "utf8");
-transporter.verify((error, success) => {
-    if (error) {
-        console.log("Email connection failed:", error);
-    }
-    else {
-        console.log("Email server is ready to send messages.");
-    }
-});
+
 const session = require("express-session");
 const SQLiteStore = require("connect-sqlite3") (session);
 
@@ -297,42 +284,66 @@ app.post("/forgot-password", (req, res) => {
 
             //password reset table
             db.run(
-                `INSERT INTO password_resets (
-                user_id,
-                token_hash,
-                expires_at)
-                VALUES (?, ?, ?)
-                ON CONFLICT(user_id) DO UPDATE SET
-                token_hash = excluded.token_hash,
-                expires_at = excluded.expires_at`,
-                [user.id, hashedToken, expiresAt],
-                (err) => {
-                    if (err) {
-                        console.error("password reset database error:", err);
-                        return res.status(500).json({
-                            message: "Somthing went wrong. Please try again."
-                        });
-                    }
+    `INSERT INTO password_resets (
+        user_id,
+        token_hash,
+        expires_at
+    )
+    VALUES (?, ?, ?)
+    ON CONFLICT(user_id) DO UPDATE SET
+        token_hash = excluded.token_hash,
+        expires_at = excluded.expires_at`,
+    [user.id, hashedToken, expiresAt],
+    async (err) => {
+        if (err) {
+            console.error("Password reset database error:", err);
+            return res.status(500).json({
+                message: "Something went wrong. Please try again."
+            });
+        }
 
-                    const resetLink = `http://localhost:3000/reset-password?token=${resetToken}`;
-                    const emailHtml = emailTemplate.replace("{{RESET_LINK}}", resetLink);
-                    transporter.sendMail({
-                        from: process.env.EMAIL_USER,
-                        to: email.trim(),
+        const resetLink = `https://emmanuel-tech.onrender.com/reset-password?token=${resetToken}`;
+
+        const emailHtml = emailTemplate.replace(
+            "{{RESET_LINK}}",
+            resetLink
+        );
+
+        try {
+            const emailResponse = await fetch(
+                "https://api.resend.com/emails",
+                {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        from: "Emmanuel Tech <onboarding@resend.dev>",
+                        to: [email.trim()],
                         subject: "Emmanuel Tech - Password Reset",
                         html: emailHtml
-                    }, (error, info) => {
-                        if (error) {
-                            console.error("Email sending failed:", error);
-                        } else {
-                            console.log("Reset email sent:", info.messageId);
-                        }
-                        return res.status(200).json({
-                            message: "if an account exists with this email, a reset link will be sent."
-                        });
-                    });
+                    })
                 }
             );
+
+            const emailResult = await emailResponse.json();
+
+            if (!emailResponse.ok) {
+                console.error("Email sending failed:", emailResult);
+            } else {
+                console.log("Reset email accepted:", emailResult.id);
+            }
+
+        } catch (error) {
+            console.error("Email sending failed:", error);
+        }
+
+        return res.status(200).json({
+            message: "If an account exists with this email, a reset link will be sent."
+        });
+    }
+);
         }
     );
 });
