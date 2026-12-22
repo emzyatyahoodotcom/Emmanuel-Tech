@@ -322,7 +322,7 @@ app.post("/forgot-password", (req, res) => {
                     body: JSON.stringify({
                         sender: {
                             name: "Emmanuel Tech",
-                            email: "YOUR_VERIFIED_SENDER_EMAIL"
+                            email: "osikhenaemmanuel96@gmail.com"
                         },
                         to: [
                             { email: email.trim() }
