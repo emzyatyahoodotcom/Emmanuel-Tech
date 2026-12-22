@@ -311,18 +311,24 @@ app.post("/forgot-password", (req, res) => {
 
         try {
             const emailResponse = await fetch(
-                "https://api.resend.com/emails",
+                "https://api.brevo.com/v3/smtp/email",
                 {
                     method: "POST",
                     headers: {
-                        "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
-                        "Content-Type": "application/json"
+                        "api-key": process.env.BREVO_API_KEY,
+                        "Content-Type": "application/json",
+                        "accept": "application/json"
                     },
                     body: JSON.stringify({
-                        from: "Emmanuel Tech <onboarding@resend.dev>",
-                        to: [email.trim()],
+                        sender: {
+                            name: "Emmanuel Tech",
+                            email: "YOUR_VERIFIED_SENDER_EMAIL"
+                        },
+                        to: [
+                            { email: email.trim() }
+                        ],
                         subject: "Emmanuel Tech - Password Reset",
-                        html: emailHtml
+                        htmlContent: emailHtml
                     })
                 }
             );
@@ -332,7 +338,7 @@ app.post("/forgot-password", (req, res) => {
             if (!emailResponse.ok) {
                 console.error("Email sending failed:", emailResult);
             } else {
-                console.log("Reset email accepted:", emailResult.id);
+                console.log("Reset email accepted:", emailResult.messageId);
             }
 
         } catch (error) {
