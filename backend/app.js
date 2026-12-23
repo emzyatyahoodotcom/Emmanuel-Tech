@@ -353,6 +353,94 @@ app.post("/forgot-password", (req, res) => {
         }
     );
 });
+
+app.post("/reset-password", (req, res) => {
+    const { token, password } = req.body;
+
+    if (
+        typeof token !== "string" || !token ||
+        typeof password !== "string" ||
+        password.length < 8
+    ) {
+        return res.status(400).json({
+            message: "Please provide a valid token and a password of at least 8 characters."
+        });
+    }
+
+    const hashedToken = crypto
+        .createHash("sha256")
+        .update(token)
+        .digest("hex");
+
+    db.get(
+        `SELECT user_id FROM password_resets
+         WHERE token_hash = ? AND expires_at > ?`,
+        [hashedToken, Date.now()],
+        (err, resetRecord) => {
+
+            if (err) {
+                console.error("Token lookup error:", err);
+                return res.status(500).json({
+                    message: "Something went wrong."
+                });
+            }
+
+            if (!resetRecord) {
+                return res.status(400).json({
+                    message: "This reset link is invalid or has expired."
+                });
+            }
+
+            bcrypt.hash(password, 10, (err, hashedPassword) => {
+
+                if (err) {
+                    console.error("Password hashing error:", err);
+                    return res.status(500).json({
+                        message: "Something went wrong."
+                    });
+                }
+
+                db.run(
+                    "UPDATE users SET password_hash = ? WHERE id = ?",
+                    [hashedPassword, resetRecord.user_id],
+                    function (err) {
+
+                        if (err) {
+                            console.error("Password update error:", err);
+                            return res.status(500).json({
+                                message: "Unable to update your password."
+                            });
+                        }
+
+                        if (this.changes === 0) {
+                            return res.status(400).json({
+                                message: "User account could not be found."
+                            });
+                        }
+
+                        db.run(
+                            "DELETE FROM password_resets WHERE user_id = ?",
+                            [resetRecord.user_id],
+                            (deleteErr) => {
+
+                                if (deleteErr) {
+                                    console.error("Token deletion error:", deleteErr);
+                                    return res.status(500).json({
+                                        message: "Password changed, but reset token cleanup failed."
+                                    });
+                                }
+
+                                return res.status(200).json({
+                                    message: "Password reset successfully. You can now log in."
+                                });
+                            }
+                        );
+                    }
+                );
+            });
+        }
+    );
+});
 // Start server
 app.listen(PORT, () => {
     console.log(`Emmanuel Tech server running on port ${PORT}`);
