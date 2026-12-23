@@ -302,7 +302,7 @@ app.post("/forgot-password", (req, res) => {
             });
         }
 
-        const resetLink = `https://emmanuel-tech.onrender.com/reset-password?token=${resetToken}`;
+        const resetLink = `https://emmanuel-tech.onrender.com/reset-password.html?token=${resetToken}`;
 
         const emailHtml = emailTemplate.replace(
             "{{RESET_LINK}}",
